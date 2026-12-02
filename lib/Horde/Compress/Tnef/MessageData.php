@@ -47,6 +47,17 @@
     public $fromName;
 
     /**
+     * The message's own real HTML body (PidTagHtml, [MS-OXPROPS] 2.670), when the TNEF carries
+     * one directly rather than (or in addition to) a compressed RTF body - the rarer of the two
+     * shapes a real-world Outlook/M365 message uses for its HTML content (EGroupware ticket
+     * #129011; see that ticket's own analysis for why the RTF-encapsulated-HTML shape, recovered
+     * from the compressed RTF body instead, is the common case this property doesn't cover).
+     *
+     * @var ?string
+     */
+    public $html;
+
+    /**
      * Allow this object to set any TNEF attributes it needs to know about,
      * ignore any it doesn't care about.
      *
@@ -94,6 +105,11 @@
 
         case Horde_Compress_Tnef::MAPI_SENT_REP_NAME:
             $this->fromName = $value;
+            break;
+
+        case Horde_Compress_Tnef::MAPI_TAG_HTML:
+            $this->html = $value;
+            break;
         }
     }
 

@@ -134,6 +134,9 @@ class Horde_Compress_Tnef extends Horde_Compress_Base
     const MAPI_ATTACH_EXTENSION             = 0x3703;
     const MAPI_ATTACH_LONG_FILENAME         = 0x3707;
     const MAPI_ATTACH_MIME_TAG              = 0x370E;
+    // PidTagAttachContentId ([MS-OXPROPS] 2.509) - the attachment's own Content-ID, for resolving
+    // an HTML body's cid: references (EGroupware ticket #129011)
+    const MAPI_ATTACH_CONTENT_ID             = 0x3712;
     const MAPI_ORIGINAL_CREATORID           = 0x3FF9;
     const MAPI_LAST_MODIFIER_NAME           = 0x3FFA;
     const MAPI_CODEPAGE                     = 0x3FFD;

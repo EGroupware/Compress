@@ -66,6 +66,15 @@ class Horde_Compress_Tnef_File extends Horde_Compress_Tnef_Object
      */
     public $subtype;
 
+    /**
+     * The attachment's own Content-ID (PidTagAttachContentId, [MS-OXPROPS] 2.509), when it has
+     * one - lets a caller resolve an HTML body's own cid: references against this file instead of
+     * always listing it as a separate, regular attachment (EGroupware ticket #129011).
+     *
+     * @var ?string
+     */
+    public $contentId;
+
     public function toArray()
     {
         return array(
@@ -73,7 +82,8 @@ class Horde_Compress_Tnef_File extends Horde_Compress_Tnef_Object
             'subtype' => $this->subtype,
             'name' => $this->name,
             'size' => $this->size,
-            'stream' => $this->content);
+            'stream' => $this->content,
+            'contentId' => $this->contentId);
     }
 
     public function setTnefAttribute($attribute, $value, $size)
@@ -122,6 +132,11 @@ class Horde_Compress_Tnef_File extends Horde_Compress_Tnef_Object
             $subtype = str_replace("\0", '', preg_replace('/.*\/(.*)$/', '\1', $value));
             $this->type = $type;
             $this->subtype = $subtype;
+            break;
+
+        case Horde_Compress_Tnef::MAPI_ATTACH_CONTENT_ID:
+            $this->contentId = trim($value, "\0");
+            break;
         }
     }
 
